@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotonyx engine</title>
+<meta name="description" content="The Rotonyx engine simulates a multirotor drone from its real parts: motors, battery, propellers, frame, sensors, radio and flight-controller firmware. In development, early access for drone makers.">
+<meta property="og:title" content="Rotonyx engine">
+<meta property="og:description" content="Flight physics built from real parts. In development: early access for drone makers.">
+<meta property="og:image" content="https://rotonyx.com/assets/img/hero-fpv.webp">
+<meta property="og:url" content="https://rotonyx.com/engine.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.intro{padding-block:64px 40px}
+.intro .layout{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center}
+.intro h1{font-size:clamp(36px,5.4vw,64px);line-height:1.04;margin-top:16px}
+@media (max-width:860px){.intro .layout{grid-template-columns:1fr}}
+.numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:8px}
+.numbers div{background:var(--panel);padding:18px}
+.numbers b{display:block;font:700 clamp(26px,3.4vw,36px)/1 var(--display);color:var(--signal)}
+.numbers span{color:var(--soft);font-size:15px}
+.editions .card .body{gap:10px}
+.price{font:700 15px/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--white)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/mark-on-dark.svg" alt="" width="30" height="30">Rotonyx</a>
+    <nav aria-label="Rotonyx sites">
+      <a href="https://world.rotonyx.com/">World</a>
+      <a href="engine.html" aria-current="page">Engine</a>
+      <a href="https://docs.rotonyx.com/">Docs</a>
+      <a href="https://github.com/rotonyx">GitHub</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap layout">
+      <div>
+        <span class="chip dev">In development · early access</span>
+        <h1>The drone, built from its parts</h1>
+        <p class="lede">The Rotonyx engine simulates a multirotor drone from what it is made of. Pick the motors,
+          propellers, battery and frame; the engine works out how it flies. Then real flight-controller firmware
+          takes off with it, as if it were the real aircraft.</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:hello@rotonyx.com?subject=Engine%20early%20access">Ask for early access</a>
+          <a class="btn" href="#what">What it simulates</a>
+        </div>
+      </div>
+      <figure style="margin:0">
+        <img class="shot" src="assets/img/engine-setup.webp" alt="The engine window: a 3D model of the real build, sticks, and live altitude and motor plots" width="1600" height="973">
+        <figcaption>The engine's own window: the build in 3D, the sticks and what the motors do, live.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="numbers">
+        <div><b>8 000</b><span>physics steps a second, as fast as a flight controller's own loop</span></div>
+        <div><b>2″–13″</b><span>ready builds, from a 2S micro to a 12S long-range frame</span></div>
+        <div><b>4</b><span>navigation sensors: gyro and accelerometer, barometer, compass, satellite receiver</span></div>
+        <div><b>0</b><span>made-up numbers: every part comes with its maker's figures</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="what">
+    <div class="wrap">
+      <p class="kicker">What it simulates</p>
+      <h2 style="margin-bottom:40px">Everything that makes a drone fly the way it does</h2>
+
+      <div class="feature">
+        <figure><img class="shot" src="assets/img/engine-workbench.webp" alt="The workbench: a build assembled from a library of parts" width="1600" height="973" loading="lazy">
+          <figcaption>The workbench: a build from the parts library, with the numbers the engine derives from it.</figcaption></figure>
+        <div>
+          <h3>Your build, from its parts</h3>
+          <div class="prose" style="margin-top:12px">
+            <p>Motors, propellers, battery, ESC, frame, camera and radio come from a library of real parts with
+              their datasheets. Mass, balance and inertia follow from where each part sits.</p>
+            <p>Nothing is tuned by hand to "feel right": the thrust, the drag and the battery sag come from the
+              parts.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature flip">
+        <figure><img class="shot" src="assets/img/engine-lab.webp" alt="The physics lab: every model's settings with live plots" width="1600" height="973" loading="lazy">
+          <figcaption>The physics lab: every model, every setting, every signal on a plot.</figcaption></figure>
+        <div>
+          <h3>Physics, not animation</h3>
+          <div class="prose" style="margin-top:12px">
+            <p>The battery sags and warms up. Motors heat. Propellers lose thrust in a fast descent and shake in
+              their own wash. The frame has drag from every side, the ground pushes back, the wind gusts.</p>
+            <p>Checked against measured flights and wind-tunnel data, and repeatable to the last bit: the same
+              flight replays exactly.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <figure><img class="shot" src="assets/img/engine-fc.webp" alt="The flight controller tab: setpoints, gyro and PID terms per axis" width="1600" height="973" loading="lazy">
+          <figcaption>The flight-controller tab: what the firmware wants and what the drone does, axis by axis.</figcaption></figure>
+        <div>
+          <h3>Real flight-controller firmware</h3>
+          <div class="prose" style="margin-top:12px">
+            <p>The firmware you fly runs on your computer and talks to the engine as if it were the real board:
+              same settings, same modes, same configurator. Rotonyx supports integration with Betaflight and
+              ArduPilot simulation builds; more are coming.</p>
+            <p>A built-in flight controller is there too, for when you just want to fly.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature flip">
+        <figure><img class="shot" src="assets/img/engine-sensors.webp" alt="The sensors tab: IMU, barometer, compass and satellite receiver errors" width="1600" height="973" loading="lazy">
+          <figcaption>Sensors with their real errors: noise, drift, latency, a satellite fix that takes time.</figcaption></figure>
+        <div>
+          <h3>Sensors and radio as they really are</h3>
+          <div class="prose" style="margin-top:12px">
+            <p>The flight controller only knows what its sensors tell it. The gyro is noisy, the barometer feels
+              the propeller wash, the compass feels the battery current, the satellite fix drifts.</p>
+            <p>The radio link fades behind hills and walls, the video gets worse with distance, and when the
+              signal is lost the firmware's own failsafe takes over.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="feature">
+        <figure><img class="shot" src="assets/img/hero-fpv.webp" alt="The engine's drone low over Kyiv apartment blocks, through its FPV camera with its on-screen display" width="1600" height="900" loading="lazy">
+          <figcaption>The engine's 5-inch drone in Rotonyx World, through its own camera and on-screen display.</figcaption></figure>
+        <div>
+          <h3>A test stand and a flight recorder</h3>
+          <div class="prose" style="margin-top:12px">
+            <p>Clamp the drone on a virtual thrust stand, spin the motors one by one, put it in a wind tunnel.
+              Every flight can be recorded and replayed; every signal can go to a log file.</p>
+            <p>And when it is time to fly, it flies in <a href="https://world.rotonyx.com/">Rotonyx World</a>, over
+              the real terrain of the place you choose.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="editions">
+    <div class="wrap">
+      <p class="kicker">Who it is for</p>
+      <h2>Three editions, one physics</h2>
+      <p class="lede">The physics is the same in every edition. They differ in scale, data and the right to use them.</p>
+      <div class="grid" style="margin-top:30px">
+        <div class="card">
+          <div class="body">
+            <span class="chip">Coming</span>
+            <h3>Personal</h3>
+            <p class="price">Free</p>
+            <p>For pilots, hobbyists and students. Every ready build, the workbench, the test stand and real
+              flight-controller firmware.</p>
+            <ul class="facts"><li>Windows and Linux</li><li>Personal, non-commercial use</li></ul>
+            <div class="actions"><a class="btn" href="mailto:hello@rotonyx.com?subject=Tell%20me%20when%20Personal%20is%20out">Tell me when it is out</a></div>
+          </div>
+        </div>
+        <div class="card accent">
+          <div class="body">
+            <span class="chip dev">Early access</span>
+            <h3>Pro</h3>
+            <p class="price">Licence per company</p>
+            <p>For drone makers, software authors and schools. Your own parts and builds, faster than real time,
+              many runs at once, firmware checks in your build pipeline.</p>
+            <ul class="facts"><li>We model your build with you</li><li>Commercial use</li></ul>
+            <div class="actions"><a class="btn primary" href="mailto:hello@rotonyx.com?subject=Engine%20early%20access">Ask for early access</a></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="body">
+            <span class="chip">By arrangement</span>
+            <h3>Embedded</h3>
+            <p class="price">Talk to us</p>
+            <p>For trainer and simulator makers who want Rotonyx physics inside their own product.</p>
+            <ul class="facts"><li>Physics as a library</li><li>Licence per year or per copy</li></ul>
+            <div class="actions"><a class="btn" href="mailto:hello@rotonyx.com?subject=Embedding%20the%20engine">Write to us</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap" style="max-width:860px;margin-left:max(16px,calc((100% - 1160px)/2))">
+      <p class="kicker">Questions</p>
+      <h2 style="margin-bottom:24px">Before you ask</h2>
+      <details><summary>When can I download it?</summary><div><p>The engine is in early access with drone makers
+        now. The free Personal edition comes after that, first for Windows and Linux. Write to us and we will tell
+        you when it is out.</p></div></details>
+      <details><summary>Can you simulate my drone?</summary><div><p>Very likely. Send us what it is built from:
+        motors, propellers, battery, frame and flight controller. If a part is not in the library yet, its
+        datasheet or a thrust-stand table is enough to add it.</p></div></details>
+      <details><summary>Which flight-controller firmware works with it?</summary><div><p>Today: Betaflight and
+        ArduPilot simulation builds, plus the engine's own built-in controller. Others are on the way. Your firmware
+        runs unchanged on your computer.</p></div></details>
+      <details><summary>Is it a game?</summary><div><p>No. It is an engineering tool that you can also fly for
+        fun. The aim is that what works in Rotonyx works on the real drone.</p></div></details>
+      <details><summary>Can I try the world already?</summary><div><p>Yes. <a href="https://world.rotonyx.com/">Rotonyx
+        World</a> is out and free: download it, fly a camera around any place on Earth, and connect your own
+        programs to it.</p></div></details>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta">
+        <p class="kicker" style="margin:0">Write to us</p>
+        <a class="mail" href="mailto:hello@rotonyx.com?subject=Rotonyx%20engine">hello@rotonyx.com</a>
+        <p class="muted" style="max-width:44em">Tell us what you fly or what you build. We answer every letter, and
+          we are happy to show the engine on a call.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>Rotonyx</h4><ul><li><a href="./">Home</a></li><li><a href="engine.html">Engine</a></li><li><a href="mailto:hello@rotonyx.com">hello@rotonyx.com</a></li></ul></div>
+      <div><h4>World</h4><ul><li><a href="https://world.rotonyx.com/">Overview</a></li><li><a href="https://world.rotonyx.com/#download">Download</a></li><li><a href="https://docs.rotonyx.com/quickstart.html">Quick start</a></li></ul></div>
+      <div><h4>Developers</h4><ul><li><a href="https://docs.rotonyx.com/">Documentation</a></li><li><a href="https://github.com/rotonyx/rotonyx-world-sdk">SDK on GitHub</a></li><li><a href="https://pypi.org/project/rotonyx-world/">Python package</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="https://docs.rotonyx.com/reference/terms.html">Terms of use</a></li><li><a href="https://docs.rotonyx.com/reference/licences.html">Data and licences</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Rotonyx. Rotonyx and the Rotonyx logo are trademarks of Rotonyx.</span>
+      <span>Betaflight and ArduPilot are trademarks of their owners. Rotonyx supports integration with them and is not affiliated with or endorsed by them.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
