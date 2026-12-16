@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotonyx</title>
+<meta name="description" content="Flight physics for multirotor drones, and a world built from real maps to fly them in. Rotonyx World is free.">
+<meta property="og:title" content="Rotonyx">
+<meta property="og:description" content="Crash here, not there. Flight physics for multirotor drones, and a world built from real maps to fly them in.">
+<meta property="og:image" content="https://rotonyx.com/assets/social-card.png">
+<meta property="og:url" content="https://rotonyx.com/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Jura";src:url(assets/Jura-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Jura";src:url(assets/Jura-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"Manrope";src:url(assets/Manrope.ttf) format("truetype");font-weight:200 800;font-display:swap}
+/* Brand tokens: rotonyx/brand tokens/tokens.json (direction Goggles) */
+:root{--black:#0B0C0C;--white:#F4F4EF;--signal:#F2D21B;--field:#3E4A38;--dusk:#5B7079;--grey:#9A9C96;--line:#2A2D2B;
+  --display:"Jura",system-ui,sans-serif;--text:"Manrope",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--black);color:var(--white)}
+body{font:17px/1.6 var(--text)}
+a{color:var(--white)}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.osd{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--white);
+  paint-order:stroke fill;-webkit-text-stroke:.16em var(--black)}
+
+/* Hero: the pilot's view */
+.hero{position:relative;min-height:min(86vh,760px);display:grid;overflow:hidden;
+  background:linear-gradient(180deg,var(--dusk) 0%,#A9B3A5 58%,var(--field) 58.2%,#2C3427 100%)}
+.hero::before{content:"";position:absolute;inset:-20%;background:linear-gradient(180deg,transparent 0 55%,var(--field) 55% 66%,#2C3427 66%);
+  transform:rotate(-6deg);opacity:.95}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.88) 100%)}
+.hero .in{position:relative;z-index:1;display:grid;grid-template-rows:auto 1fr auto;padding-block:22px 26px}
+.corners{display:flex;justify-content:space-between;gap:16px;font-size:clamp(15px,2.2vw,24px);line-height:1.25}
+.corners small{display:block;font-size:.68em}
+.r{text-align:right}
+.centre{display:grid;place-items:center;text-align:center;gap:18px;padding-block:40px}
+.centre h1{margin:0;font-size:clamp(34px,6.6vw,76px);line-height:1.05;text-wrap:balance}
+.horizon{width:min(420px,70vw);height:14px;position:relative;transform:rotate(-6deg)}
+.horizon i{position:absolute;top:5px;height:4px;width:38%;background:var(--white);border-radius:2px;box-shadow:0 0 0 2px var(--black)}
+.horizon i:first-child{left:0}.horizon i:last-child{right:0}
+.horizon b{position:absolute;left:50%;top:1px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--white);box-shadow:0 0 0 2px var(--black)}
+.lead{max-width:34em;margin:0;font-size:clamp(17px,2vw,20px);font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.bottom img{height:clamp(30px,4vw,44px);width:auto;display:block}
+.timer{color:var(--signal)}
+
+/* Products */
+section.products{padding-block:72px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.card{border-top:3px solid var(--white);padding-top:20px;display:grid;gap:14px;align-content:start;min-width:0}
+.card.world{border-color:var(--signal)}
+.tag{font:700 13px/1 var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.card.world .tag{color:var(--signal)}
+h2{margin:0;font:700 clamp(26px,3.4vw,36px)/1.1 var(--display);letter-spacing:.03em;text-transform:uppercase;text-wrap:balance}
+.card p{margin:0;max-width:60ch;color:#D8D9D3}
+.facts{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px;color:var(--grey)}
+.facts li::before{content:"— ";color:var(--white)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{display:inline-block;padding:11px 18px;border-radius:6px;border:1.5px solid var(--white);text-decoration:none;
+  font:700 15px/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
+.btn.primary{background:var(--signal);border-color:var(--signal);color:var(--black)}
+.btn:hover{border-color:var(--signal)}
+code{font:14px/1.5 ui-monospace,monospace;background:#161817;border:1px solid var(--line);border-radius:4px;padding:2px 6px;color:var(--white)}
+
+footer{border-top:1px solid var(--line);margin-top:40px;padding-block:26px 40px;color:var(--grey);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between}
+footer a{color:var(--grey)}
+@media (max-width:560px){.corners .opt{display:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap in">
+    <div class="corners osd" aria-hidden="true">
+      <div>22.4 V<small class="opt">14.2 A · 412 mAh</small></div>
+      <div class="r">LQ 100<small>ACRO</small></div>
+    </div>
+    <div class="centre">
+      <h1 class="osd">Crash here, not there.</h1>
+      <div class="horizon" aria-hidden="true"><i></i><b></b><i></i></div>
+      <p class="lead">Flight physics for multirotor drones, and a world built from real maps to fly them in.</p>
+    </div>
+    <div class="bottom">
+      <img src="assets/lockup-on-dark.svg" alt="Rotonyx" width="200" height="44">
+      <div class="r osd" aria-hidden="true"><span class="timer">00:47</span><br>ALT 38 M</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="products">
+    <div class="wrap grid">
+      <article class="card world">
+        <span class="tag">Free · available now</span>
+        <h2>Rotonyx World</h2>
+        <p>A shared 3D world on the real terrain of any place on Earth, with its roads, buildings and trees. Your
+          simulator, your script or a flight controller's own simulation joins it as a participant over an open
+          protocol, and the viewer shows it through any camera.</p>
+        <ul class="facts">
+          <li>Linux and Windows, viewer and server without a window</li>
+          <li>Open SDK for Python and C++ (Apache-2.0)</li>
+          <li>Bridges for PX4, ArduPilot and JSBSim</li>
+        </ul>
+        <div class="actions">
+          <a class="btn primary" href="https://data.rotonyx.com/releases/rotonyx-world-0.2.0-windows-x86_64.zip">Windows</a>
+          <a class="btn primary" href="https://data.rotonyx.com/releases/rotonyx-world-0.2.0-linux-x86_64.tar.gz">Linux</a>
+          <a class="btn" href="https://data.rotonyx.com/docs/quickstart.html">Quick start</a>
+          <a class="btn" href="https://github.com/rotonyx/rotonyx-world-sdk">SDK on GitHub</a>
+        </div>
+        <p style="font-size:14px;color:var(--grey)">Version 0.2.0 · about 270 MB ·
+          <code>pip install rotonyx-world</code> · <a href="https://data.rotonyx.com/docs/reference/terms.html">terms of use</a></p>
+      </article>
+
+      <article class="card">
+        <span class="tag">Early access for drone makers</span>
+        <h2>Rotonyx engine</h2>
+        <p>The drone as it is built: motors, battery, propellers, airflow, frame drag, sensors and ground contact,
+          simulated 8 000 times a second. Real flight-controller firmware connects to it as if it were the real
+          aircraft, so you can test settings, firmware and failures before the first flight.</p>
+        <ul class="facts">
+          <li>Your build from its parts, with their datasheets</li>
+          <li>Thrust stand, wind tunnel and flight logs inside</li>
+          <li>A free edition for pilots is coming</li>
+        </ul>
+        <div class="actions">
+          <a class="btn" href="mailto:hello@rotonyx.com">hello@rotonyx.com</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Rotonyx</span>
+    <span><a href="https://data.rotonyx.com/docs/index.html">Documentation</a> ·
+      <a href="https://github.com/rotonyx">GitHub</a> ·
+      <a href="https://data.rotonyx.com/docs/reference/licences.html">Data and licences</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
